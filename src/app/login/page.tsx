@@ -13,12 +13,19 @@ export default function LoginPage() {
     event.preventDefault();
     setLoading(true);
     setError("");
-    const response = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ inviteCode }) });
-    const data = await response.json() as { user?: unknown; error?: string };
-    if (response.ok && data.user) {
-      localStorage.setItem("rehab-user", JSON.stringify(data.user));
-      router.push("/");
-    } else setError(data.error ?? "登录失败，请再试一次。");
+    try {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 8000);
+      const response = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ inviteCode }), signal: controller.signal });
+      window.clearTimeout(timeout);
+      const data = await response.json() as { user?: unknown; error?: string };
+      if (response.ok && data.user) {
+        localStorage.setItem("rehab-user", JSON.stringify(data.user));
+        router.push("/");
+      } else setError(data.error ?? "登录失败，请再试一次。");
+    } catch (loginError) {
+      setError(loginError instanceof DOMException && loginError.name === "AbortError" ? "登录超时，请确认 MySQL 正在运行。" : "无法连接登录服务，请确认开发服务器正在运行。");
+    }
     setLoading(false);
   }
 
