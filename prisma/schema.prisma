@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum UserRole {
+  PATIENT
+  FAMILY
+  CLINICIAN
+}
+
+model User {
+  id          String   @id @default(cuid())
+  name        String
+  role        UserRole @default(PATIENT)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  dailyTasks  DailyTask[]
+  moodLogs    MoodLog[]
+  points      PointEntry[]
+}
+
+model Exercise {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  icon        String?
+  points      Int      @default(1)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  dailyTasks  DailyTask[]
+}
+
+model DailyTask {
+  id         String   @id @default(cuid())
+  date       DateTime
+  completed  Boolean  @default(false)
+  completedAt DateTime?
+  userId     String
+  exerciseId String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, exerciseId, date])
+  @@index([userId, date])
+}
+
+model MoodLog {
+  id        String   @id @default(cuid())
+  date      DateTime
+  pain      Int?
+  fatigue   String?
+  mood      String?
+  note      String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}
+
+model PointEntry {
+  id        String   @id @default(cuid())
+  points    Int
+  reason    String
+  createdAt DateTime @default(now())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
