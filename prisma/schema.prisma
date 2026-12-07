@@ -38,6 +38,7 @@ model User {
   role        UserRole @default(PATIENT)
   relationship String?
   displayName  String?
+  inviteCode   String?  @unique
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   dailyTasks  DailyTask[]

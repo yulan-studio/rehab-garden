@@ -5,18 +5,18 @@ import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 const prisma = new PrismaClient({ adapter: new PrismaMariaDb(process.env.DATABASE_URL!) });
 
 const users = [
-  { id: "demo-patient", name: "妈妈", displayName: "妈妈", relationship: "patient", role: "PATIENT" as const, permissions: ["VIEW_TASKS", "COMPLETE_TASKS", "RECORD_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
-  { id: "family-daughter", name: "女儿", displayName: "女儿", relationship: "daughter", role: "FAMILY" as const, permissions: ["SEND_ENCOURAGEMENT", "SUBMIT_EXERCISE_SUGGESTION", "VIEW_PROGRESS", "VIEW_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
-  { id: "family-husband", name: "爸爸", displayName: "爸爸", relationship: "husband", role: "FAMILY" as const, permissions: ["SEND_ENCOURAGEMENT", "SUBMIT_EXERCISE_SUGGESTION", "VIEW_PROGRESS", "VIEW_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
-  { id: "clinician-main", name: "治疗师", displayName: "治疗师", relationship: "clinician", role: "CLINICIAN" as const, permissions: ["CREATE_OFFICIAL_EXERCISE", "APPROVE_EXERCISE", "VIEW_PROGRESS", "VIEW_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
+  { id: "demo-patient", name: "妈妈", displayName: "妈妈", relationship: "patient", inviteCode: "MOM-001", role: "PATIENT" as const, permissions: ["VIEW_TASKS", "COMPLETE_TASKS", "RECORD_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
+  { id: "family-daughter", name: "女儿", displayName: "女儿", relationship: "daughter", inviteCode: "DAUGHTER-001", role: "FAMILY" as const, permissions: ["SEND_ENCOURAGEMENT", "SUBMIT_EXERCISE_SUGGESTION", "VIEW_PROGRESS", "VIEW_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
+  { id: "family-husband", name: "爸爸", displayName: "爸爸", relationship: "husband", inviteCode: "DAD-001", role: "FAMILY" as const, permissions: ["SEND_ENCOURAGEMENT", "SUBMIT_EXERCISE_SUGGESTION", "VIEW_PROGRESS", "VIEW_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
+  { id: "clinician-main", name: "治疗师", displayName: "治疗师", relationship: "clinician", inviteCode: "THERAPIST-001", role: "CLINICIAN" as const, permissions: ["CREATE_OFFICIAL_EXERCISE", "APPROVE_EXERCISE", "VIEW_PROGRESS", "VIEW_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
 ];
 
 async function main() {
   for (const item of users) {
     const user = await prisma.user.upsert({
       where: { id: item.id },
-      update: { name: item.name, displayName: item.displayName, relationship: item.relationship, role: item.role },
-      create: { id: item.id, name: item.name, displayName: item.displayName, relationship: item.relationship, role: item.role },
+      update: { name: item.name, displayName: item.displayName, relationship: item.relationship, inviteCode: item.inviteCode, role: item.role },
+      create: { id: item.id, name: item.name, displayName: item.displayName, relationship: item.relationship, inviteCode: item.inviteCode, role: item.role },
     });
     for (const permission of item.permissions) {
       await prisma.userPermission.upsert({
