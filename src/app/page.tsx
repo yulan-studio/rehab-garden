@@ -24,13 +24,12 @@ export default function Home() {
   const [messageSaved, setMessageSaved] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("rehab-user");
     const timer = window.setTimeout(() => {
-      if (!stored) router.replace("/login");
-      else {
-        try { setCurrentUser(JSON.parse(stored) as AuthUser); } catch { localStorage.removeItem("rehab-user"); router.replace("/login"); }
-      }
-      setMounted(true);
+      fetch("/api/auth/me").then(async (response) => {
+        if (!response.ok) throw new Error("未登录");
+        const data = await response.json() as { user: AuthUser };
+        setCurrentUser(data.user);
+      }).catch(() => router.replace("/login")).finally(() => setMounted(true));
     }, 0);
     return () => window.clearTimeout(timer);
   }, [router]);
@@ -77,7 +76,7 @@ export default function Home() {
     } catch (saveError) { setMessageSaved(false); setError(`留言没有保存成功：${saveError instanceof Error ? saveError.message : "无法连接服务器"}`); }
   }
 
-  function logout() { localStorage.removeItem("rehab-user"); router.push("/login"); }
+  async function logout() { await fetch("/api/auth/logout", { method: "POST" }); router.push("/login"); }
 
   if (!mounted || !currentUser) return <main className="garden-page flex min-h-screen items-center justify-center"><p className="text-[#6f7d63]">正在确认登录身份…</p></main>;
 

@@ -20,7 +20,6 @@ export default function LoginPage() {
       window.clearTimeout(timeout);
       const data = await response.json() as { user?: unknown; error?: string };
       if (response.ok && data.user) {
-        localStorage.setItem("rehab-user", JSON.stringify(data.user));
         router.push("/");
       } else setError(data.error ?? "登录失败，请再试一次。");
     } catch (loginError) {
