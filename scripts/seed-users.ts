@@ -1,0 +1,32 @@
+import "dotenv/config";
+import { PrismaClient } from "@/generated/prisma/client";
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
+
+const prisma = new PrismaClient({ adapter: new PrismaMariaDb(process.env.DATABASE_URL!) });
+
+const users = [
+  { id: "demo-patient", name: "妈妈", displayName: "妈妈", relationship: "patient", role: "PATIENT" as const, permissions: ["VIEW_TASKS", "COMPLETE_TASKS", "RECORD_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
+  { id: "family-daughter", name: "女儿", displayName: "女儿", relationship: "daughter", role: "FAMILY" as const, permissions: ["SEND_ENCOURAGEMENT", "SUBMIT_EXERCISE_SUGGESTION", "VIEW_PROGRESS", "VIEW_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
+  { id: "family-husband", name: "爸爸", displayName: "爸爸", relationship: "husband", role: "FAMILY" as const, permissions: ["SEND_ENCOURAGEMENT", "SUBMIT_EXERCISE_SUGGESTION", "VIEW_PROGRESS", "VIEW_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
+  { id: "clinician-main", name: "治疗师", displayName: "治疗师", relationship: "clinician", role: "CLINICIAN" as const, permissions: ["CREATE_OFFICIAL_EXERCISE", "APPROVE_EXERCISE", "VIEW_PROGRESS", "VIEW_FEELINGS", "VIEW_FAMILY_MESSAGES"] },
+];
+
+async function main() {
+  for (const item of users) {
+    const user = await prisma.user.upsert({
+      where: { id: item.id },
+      update: { name: item.name, displayName: item.displayName, relationship: item.relationship, role: item.role },
+      create: { id: item.id, name: item.name, displayName: item.displayName, relationship: item.relationship, role: item.role },
+    });
+    for (const permission of item.permissions) {
+      await prisma.userPermission.upsert({
+        where: { userId_permission: { userId: user.id, permission: permission as never } },
+        update: {},
+        create: { userId: user.id, permission: permission as never },
+      });
+    }
+  }
+  console.log("已创建/更新妈妈、女儿、爸爸、治疗师及对应权限。");
+}
+
+main().catch((error) => { console.error(error); process.exitCode = 1; }).finally(() => prisma.$disconnect());
