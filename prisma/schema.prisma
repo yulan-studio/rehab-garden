@@ -22,6 +22,7 @@ model User {
   dailyTasks  DailyTask[]
   moodLogs    MoodLog[]
   points      PointEntry[]
+  messages    FamilyMessage[]
 }
 
 model Exercise {
@@ -67,6 +68,17 @@ model PointEntry {
   id        String   @id @default(cuid())
   points    Int
   reason    String
+  createdAt DateTime @default(now())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model FamilyMessage {
+  id        String   @id @default(cuid())
+  author    String
+  content   String   @db.VarChar(240)
   createdAt DateTime @default(now())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
