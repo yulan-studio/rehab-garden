@@ -13,16 +13,39 @@ enum UserRole {
   CLINICIAN
 }
 
+enum SuggestionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum Permission {
+  VIEW_TASKS
+  COMPLETE_TASKS
+  RECORD_FEELINGS
+  VIEW_FAMILY_MESSAGES
+  SEND_ENCOURAGEMENT
+  SUBMIT_EXERCISE_SUGGESTION
+  VIEW_PROGRESS
+  CREATE_OFFICIAL_EXERCISE
+  APPROVE_EXERCISE
+}
+
 model User {
   id          String   @id @default(cuid())
   name        String
   role        UserRole @default(PATIENT)
+  relationship String?
+  displayName  String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   dailyTasks  DailyTask[]
   moodLogs    MoodLog[]
   points      PointEntry[]
   messages    FamilyMessage[]
+  permissions  UserPermission[]
+  suggestions ExerciseSuggestion[] @relation("SuggestionAuthor")
+  patientSuggestions ExerciseSuggestion[] @relation("SuggestionPatient")
 }
 
 model Exercise {
@@ -84,4 +107,27 @@ model FamilyMessage {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+}
+
+model UserPermission {
+  id         String     @id @default(cuid())
+  permission Permission
+  userId     String
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, permission])
+}
+
+model ExerciseSuggestion {
+  id          String           @id @default(cuid())
+  title       String
+  description String
+  status      SuggestionStatus @default(PENDING)
+  createdAt   DateTime         @default(now())
+  authorId    String
+  patientId   String
+  author      User             @relation("SuggestionAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  patient     User             @relation("SuggestionPatient", fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([patientId, status])
 }

@@ -3,7 +3,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
-  await prisma.user.upsert({ where: { id: "demo-patient" }, update: {}, create: { id: "demo-patient", name: "三姨", role: "PATIENT" } });
+  await prisma.user.upsert({ where: { id: "demo-patient" }, update: {}, create: { id: "demo-patient", name: "妈妈", relationship: "patient", displayName: "妈妈", role: "PATIENT" } });
   const messages = await prisma.$queryRaw<Array<{ id: string; author: string; content: string; createdAt: Date }>>(Prisma.sql`SELECT id, author, content, createdAt FROM FamilyMessage WHERE userId = ${"demo-patient"} ORDER BY createdAt DESC LIMIT 10`);
   return NextResponse.json({ messages });
 }
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await prisma.user.upsert({ where: { id: "demo-patient" }, update: {}, create: { id: "demo-patient", name: "三姨", role: "PATIENT" } });
+    await prisma.user.upsert({ where: { id: "demo-patient" }, update: {}, create: { id: "demo-patient", name: "妈妈", relationship: "patient", displayName: "妈妈", role: "PATIENT" } });
     const id = crypto.randomUUID();
     await prisma.$executeRaw(Prisma.sql`INSERT INTO FamilyMessage (id, author, content, createdAt, userId) VALUES (${id}, ${author}, ${content}, ${new Date()}, ${"demo-patient"})`);
     const [message] = await prisma.$queryRaw<Array<{ id: string; author: string; content: string; createdAt: Date }>>(Prisma.sql`SELECT id, author, content, createdAt FROM FamilyMessage WHERE id = ${id}`);

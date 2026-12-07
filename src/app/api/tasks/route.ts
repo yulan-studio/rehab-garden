@@ -17,7 +17,7 @@ async function getPatient() {
   return prisma.user.upsert({
     where: { id: "demo-patient" },
     update: {},
-    create: { id: "demo-patient", name: "三姨", role: "PATIENT" },
+    create: { id: "demo-patient", name: "妈妈", relationship: "patient", displayName: "妈妈", role: "PATIENT" },
   });
 }
 
