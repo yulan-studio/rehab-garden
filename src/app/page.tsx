@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 type Task = { id: string; title: string; detail: string; icon: string | null; points: number; completed: boolean };
 type AuthUser = { id: string; name: string; displayName?: string | null; role: string; permissions: string[] };
+
 const encouragements = ["你今天为自己努力了一点点，已经很棒了。", "慢慢来，完成一小步也是进步。", "你的坚持，正在让花园一点点开放。"];
 
 export default function Home() {
@@ -53,55 +54,47 @@ export default function Home() {
   async function toggleTask(task: Task) {
     if (!canComplete) return;
     const completedState = !task.completed;
-    setTasks((current) => current.map((item) => item.id === task.id ? { ...item, completed: completedState } : item));
+    setTasks((items) => items.map((item) => item.id === task.id ? { ...item, completed: completedState } : item));
     setMessage(encouragements[tasks.findIndex((item) => item.id === task.id) % encouragements.length]);
     const response = await fetch("/api/tasks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ taskId: task.id, completed: completedState }) });
-    if (!response.ok) {
-      setTasks((current) => current.map((item) => item.id === task.id ? { ...item, completed: task.completed } : item));
-      setError("这次记录没有保存成功，请再试一次。");
-    }
+    if (!response.ok) { setTasks((items) => items.map((item) => item.id === task.id ? { ...item, completed: task.completed } : item)); setError("这次记录没有保存成功，请再试一次。"); }
   }
 
   async function saveMood() {
     if (!canRecordFeelings) return;
     setMoodSaved(false);
     const response = await fetch("/api/mood", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pain, fatigue, mood }) });
-    if (response.ok) setMoodSaved(true);
-    else setError("今天的身体感受没有保存成功，请再试一次。");
+    if (response.ok) setMoodSaved(true); else setError("今天的身体感受没有保存成功，请再试一次。");
   }
 
   async function saveMessage() {
-    if (!canSendEncouragement) return;
-    if (!messageText.trim()) return;
+    if (!canSendEncouragement || !messageText.trim()) return;
     try {
       const response = await fetch("/api/messages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ author: currentUser?.displayName ?? currentUser?.name ?? "家人", content: messageText }) });
       const data = await response.json().catch(() => ({})) as { error?: string; detail?: string };
       if (!response.ok) throw new Error(data.detail ?? data.error ?? `服务器返回 HTTP ${response.status}`);
-      setMessageText("");
-      setMessageSaved(true);
-    } catch (saveError) {
-      setMessageSaved(false);
-      setError(`留言没有保存成功：${saveError instanceof Error ? saveError.message : "无法连接服务器"}`);
-    }
+      setMessageText(""); setMessageSaved(true);
+    } catch (saveError) { setMessageSaved(false); setError(`留言没有保存成功：${saveError instanceof Error ? saveError.message : "无法连接服务器"}`); }
   }
 
-  function logout() {
-    localStorage.removeItem("rehab-user");
-    router.push("/login");
-  }
+  function logout() { localStorage.removeItem("rehab-user"); router.push("/login"); }
 
-  if (!mounted || !currentUser) return <main className="flex min-h-screen items-center justify-center bg-[#fffaf3] text-[#78806e]"><p>正在确认登录身份…</p></main>;
+  if (!mounted || !currentUser) return <main className="garden-page flex min-h-screen items-center justify-center"><p className="text-[#6f7d63]">正在确认登录身份…</p></main>;
 
-  return <main className="min-h-screen bg-[#fffaf3] text-[#3c4035]"><div className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-8 lg:py-12">
-    <header className="relative mb-6 min-h-28 pr-28 sm:mb-8 sm:min-h-32 sm:pr-40"><div><div className="flex items-center gap-3"><p className="text-xs font-semibold tracking-[0.18em] text-[#8a9a69] sm:text-sm">康 复 花 园</p><button onClick={logout} className="min-h-9 rounded-full border border-[#d9cfc0] bg-white px-3 py-1 text-[11px] font-semibold text-[#777064] shadow-sm hover:bg-[#f8f3eb] sm:text-xs">退出登录</button></div><h1 className="mt-2 text-2xl font-bold tracking-tight text-[#34402d] sm:text-4xl">早上好，{currentUser?.displayName ?? currentUser?.name ?? "家人"} 🌷</h1><p className="mt-2 text-sm text-[#78806e] sm:text-base">{currentUser?.role === "PATIENT" ? "今天也只需要向前走一小步。" : "谢谢你陪伴妈妈的康复。"}</p></div><div className="absolute right-0 top-0"><div className="flex items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-[#eee6d8] sm:gap-3 sm:px-4 sm:py-3"><span className="text-[10px] text-[#8d9583] sm:text-xs">今日积分</span><span className="text-xl font-bold text-[#d88958] sm:text-2xl">{points}</span></div></div></header>
-    <section className="mb-5 rounded-3xl bg-[#dfead2] p-5 shadow-sm sm:mb-6 sm:p-8"><div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center"><div><p className="text-sm font-semibold text-[#6e825a]">今天的康复花园</p><h2 className="mt-1 text-xl font-bold text-[#34402d] sm:text-2xl">已经开出 {completed.length} 朵小花</h2><p className="mt-2 max-w-md text-sm leading-6 text-[#617054]">每一次练习都是在照顾自己。累了也可以休息，花园不会消失。</p></div><div className="flex h-24 items-end justify-center gap-1 rounded-2xl bg-[#eff6e8] px-3 pb-3 text-3xl shadow-inner sm:h-28 sm:gap-2 sm:px-6 sm:pb-4 sm:text-4xl" aria-label="康复花园">{Array.from({ length: 5 }).map((_, index) => <span key={index} className={index < completed.length ? "animate-pulse" : "opacity-25 grayscale"}>{["🌼", "🌷", "🌸", "🌻", "💐"][index]}</span>)}</div></div></section>
-    {message && <div className="mb-6 rounded-2xl bg-[#fff0dc] px-5 py-4 text-center text-base font-medium text-[#9a6847]">{message}</div>}
-    {error && <div className="mb-6 rounded-2xl bg-[#fff0dc] px-5 py-4 text-center text-sm text-[#9a6847]">{error}</div>}
-    <section className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-[#eee6d8] sm:p-7"><div className="mb-5 flex items-end justify-between gap-3"><div><p className="text-sm font-semibold text-[#8a9a69]">今日计划</p><h2 className="mt-1 text-xl font-bold text-[#34402d] sm:text-2xl">给自己一点温柔的练习</h2></div><span className="shrink-0 text-xs text-[#8d9583] sm:text-sm">{completed.length}/{tasks.length} 已完成</span></div>
-      {loading ? <p className="rounded-2xl bg-[#fffdfa] p-6 text-center text-[#8b9185]">正在准备今天的康复任务…</p> : <div className="space-y-3">{tasks.map((task) => <button key={task.id} disabled={!canComplete} onClick={() => toggleTask(task)} className={`flex min-h-20 w-full items-center gap-3 rounded-2xl border p-4 text-left transition sm:gap-4 ${canComplete ? "hover:-translate-y-0.5 hover:shadow-md" : "cursor-default"} ${task.completed ? "border-[#b8d49e] bg-[#f1f8eb]" : "border-[#eee8dc] bg-[#fffdfa]"}`}><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f8eddc] text-2xl sm:h-12 sm:w-12">{task.icon}</span><span className="min-w-0 flex-1"><span className={`block font-bold ${task.completed ? "text-[#73915e] line-through" : "text-[#454b3e]"}`}>{task.title}</span><span className="mt-1 block text-sm leading-5 text-[#8b9185]">{task.detail}</span></span><span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-lg ${task.completed ? "border-[#8eaf70] bg-[#8eaf70] text-white" : "border-[#d8decf] text-transparent"}`}>✓</span></button>)}</div>}
-    </section>
-    {canRecordFeelings ? <section className="mt-5 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-[#eee6d8] sm:mt-6 sm:p-7"><div className="mb-5"><p className="text-sm font-semibold text-[#8a9a69]">照顾自己的感受</p><h2 className="mt-1 text-xl font-bold text-[#34402d] sm:text-2xl">今天身体感觉怎么样？</h2></div><div className="grid gap-5 sm:grid-cols-3"><label className="text-sm font-semibold text-[#69715f]">疼痛程度：{pain}<input className="mt-3 min-h-8 w-full accent-[#8eaf70]" type="range" min="0" max="10" value={pain} onChange={(event) => setPain(Number(event.target.value))} /></label><label className="text-sm font-semibold text-[#69715f]">疲劳程度<select className="mt-3 min-h-12 w-full rounded-xl border border-[#e8e1d6] bg-[#fffdfa] p-3 font-normal" value={fatigue} onChange={(event) => setFatigue(event.target.value)}><option>轻微</option><option>中等</option><option>很累</option></select></label><label className="text-sm font-semibold text-[#69715f]">今天的心情<select className="mt-3 min-h-12 w-full rounded-xl border border-[#e8e1d6] bg-[#fffdfa] p-3 font-normal" value={mood} onChange={(event) => setMood(event.target.value)}><option>不错</option><option>一般</option><option>需要陪伴</option></select></label></div><button onClick={saveMood} className="mt-6 min-h-12 w-full rounded-full bg-[#8eaf70] px-6 py-3 font-semibold text-white transition hover:bg-[#78975e] sm:w-auto">{moodSaved ? "已记录今天的感受 ✓" : "保存今天的感受"}</button></section> : null}
-    {canSendEncouragement ? <section className="mt-5 rounded-3xl bg-[#fff4e6] p-4 shadow-sm ring-1 ring-[#f0dfc9] sm:mt-6 sm:p-7"><div className="mb-5"><p className="text-sm font-semibold text-[#bd8055]">来自家人的牵挂</p><h2 className="mt-1 text-xl font-bold text-[#594538] sm:text-2xl">给妈妈留一句话</h2></div><div className="space-y-3"><textarea aria-label="鼓励留言" className="min-h-36 w-full resize-y rounded-2xl border border-[#ead9c5] bg-white p-4 text-base leading-7 outline-none focus:border-[#d88958]" value={messageText} onChange={(event) => setMessageText(event.target.value)} maxLength={240} placeholder="写下想对妈妈说的话……" /><button onClick={saveMessage} className="min-h-12 w-full rounded-full bg-[#d88958] px-5 py-3 font-semibold text-white transition hover:bg-[#bd7044]">{messageSaved ? "已送达 ✓" : "送出鼓励"}</button></div></section> : null}
-    <p className="mt-6 text-center text-xs leading-5 text-[#9a9f94]">请按照医生或物理治疗师给出的计划练习。感到明显不适时，请先停止并联系医护人员。</p>
+  return <main className="garden-page min-h-screen text-[#34402d]"><div className="garden-container mx-auto max-w-5xl px-4 py-5 sm:px-8 sm:py-8">
+    <header className="garden-header mb-5 flex items-start justify-between gap-4 sm:mb-7"><div><div className="flex items-center gap-3"><span className="garden-brand">康复花园</span><button onClick={logout} className="garden-logout">退出登录</button></div><h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">早上好，{currentUser.displayName ?? currentUser.name} <span aria-hidden="true">🌷</span></h1><p className="mt-3 text-base text-[#697662] sm:text-lg">{currentUser.role === "PATIENT" ? "今天也只需要向前走一小步。" : "谢谢你陪伴妈妈的康复。"}</p></div><div className="garden-points"><span>今日积分</span><strong>{points}</strong></div></header>
+
+    <section className="garden-card garden-progress mb-5"><div className="garden-section-heading"><div><span className="garden-kicker">今日进度</span><h2>已完成 {completed.length}/{tasks.length} 项</h2><p>每完成一项，花园就多开一朵小花。</p></div><div className="garden-flowers" aria-label="康复花园">{["🌷", "🌼", "🌸", "🌻", "💐"].map((flower, index) => <span key={flower} className={index < completed.length ? "flower-active" : "flower-muted"}>{flower}</span>)}</div></div></section>
+
+    {message && <div className="garden-notice mb-5">{message}</div>}
+    {error && <div className="garden-error mb-5">{error}</div>}
+
+    <section className="garden-card garden-plan"><div className="garden-card-heading"><div><span className="garden-kicker kicker-peach">今日计划</span><h2>完成今天的康复练习</h2><p>给自己一点温柔的练习。</p></div><span className="garden-count">{completed.length}/{tasks.length} 已完成</span></div>{loading ? <p className="garden-loading">正在准备今天的康复任务…</p> : <div className="garden-task-list">{tasks.map((task) => <button key={task.id} disabled={!canComplete} onClick={() => toggleTask(task)} className={`garden-task ${task.completed ? "task-done" : ""} ${!canComplete ? "task-readonly" : ""}`}><span className="task-icon">{task.icon}</span><span className="task-copy"><strong>{task.title}</strong><small>{task.detail}</small></span><span className="task-check">{task.completed ? "✓" : ""}</span></button>)}</div>}</section>
+
+    {canRecordFeelings && <section className="garden-card garden-feelings"><div className="garden-card-heading"><div><span className="garden-kicker kicker-blue">身体感受</span><h2>记录今天的身体状态</h2><p>记录下来，方便自己和家人了解变化。</p></div></div><div className="feelings-grid"><label>疼痛程度：{pain}<input className="pain-slider" type="range" min="0" max="10" value={pain} onChange={(event) => setPain(Number(event.target.value))} /></label><label>疲劳程度<select value={fatigue} onChange={(event) => setFatigue(event.target.value)}><option>轻微</option><option>中等</option><option>很累</option></select></label><label>今天的心情<select value={mood} onChange={(event) => setMood(event.target.value)}><option>不错</option><option>一般</option><option>需要陪伴</option></select></label></div><button onClick={saveMood} className="garden-green-button">{moodSaved ? "已记录今天的感受 ✓" : "保存今天的感受"}</button></section>}
+
+    {canSendEncouragement && <section className="garden-card garden-family"><div className="garden-card-heading"><div><span className="garden-kicker kicker-orange">家人鼓励</span><h2>给妈妈留一句话</h2><p>写一句温柔的话，为今天加一点力量。</p></div></div><textarea aria-label="鼓励留言" value={messageText} onChange={(event) => setMessageText(event.target.value)} maxLength={240} placeholder="写下想对妈妈说的话……" /><button onClick={saveMessage} className="garden-orange-button">{messageSaved ? "已送达 ✓" : "送出鼓励"}</button></section>}
+
+    <p className="garden-disclaimer">请按照医生或物理治疗师给出的计划练习。感到明显不适时，请先停止并联系医护人员。</p>
   </div></main>;
 }

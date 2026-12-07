@@ -43,6 +43,7 @@ model User {
   updatedAt   DateTime @updatedAt
   dailyTasks  DailyTask[]
   moodLogs    MoodLog[]
+  moodShares   MoodLogShare[]
   points      PointEntry[]
   messages    FamilyMessage[]
   permissions  UserPermission[]
@@ -84,9 +85,23 @@ model MoodLog {
   note      String?
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shares    MoodLogShare[]
 
   @@unique([userId, date])
   @@index([userId, date])
+}
+
+model MoodLogShare {
+  id        String   @id @default(cuid())
+  canView   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  moodLogId String
+  userId    String
+  moodLog   MoodLog  @relation(fields: [moodLogId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([moodLogId, userId])
+  @@index([userId, canView])
 }
 
 model PointEntry {
