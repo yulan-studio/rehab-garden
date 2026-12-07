@@ -1,13 +1,18 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { createSession, SESSION_COOKIE } from "@/lib/auth";
+import { createSession, hashSessionToken, SESSION_COOKIE } from "@/lib/auth";
 
 export async function POST(request: Request) {
-  const body = await request.json() as { inviteCode?: string };
+  const body = await request.json() as { inviteCode?: string; inviteToken?: string };
   const inviteCode = body.inviteCode?.trim().toUpperCase();
-  if (!inviteCode) return NextResponse.json({ error: "请输入邀请码" }, { status: 400 });
+  let user = body.inviteToken ? (await prisma.inviteLink.findUnique({ where: { tokenHash: hashSessionToken(body.inviteToken) }, include: { user: { include: { permissions: true } } } }))?.user : null;
+  if (body.inviteToken) {
+    const link = await prisma.inviteLink.findUnique({ where: { tokenHash: hashSessionToken(body.inviteToken) } });
+    if (!link || link.revokedAt) return NextResponse.json({ error: "登录链接已失效" }, { status: 401 });
+  }
+  if (!user && !inviteCode) return NextResponse.json({ error: "请输入邀请码或登录链接" }, { status: 400 });
 
-  const user = await prisma.user.findUnique({ where: { inviteCode }, include: { permissions: true } });
+  if (!user && inviteCode) user = await prisma.user.findUnique({ where: { inviteCode }, include: { permissions: true } });
   if (!user) return NextResponse.json({ error: "邀请码不正确" }, { status: 401 });
 
   const session = await createSession(user.id);

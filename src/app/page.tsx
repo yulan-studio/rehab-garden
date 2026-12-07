@@ -49,6 +49,7 @@ export default function Home() {
   const canComplete = hasPermission("COMPLETE_TASKS");
   const canRecordFeelings = hasPermission("RECORD_FEELINGS");
   const canSendEncouragement = hasPermission("SEND_ENCOURAGEMENT");
+  const canManageInvites = currentUser?.id === "family-daughter" || currentUser?.role === "SUPER_ADMIN";
 
   async function toggleTask(task: Task) {
     if (!canComplete) return;
@@ -81,7 +82,7 @@ export default function Home() {
   if (!mounted || !currentUser) return <main className="garden-page flex min-h-screen items-center justify-center"><p className="text-[#6f7d63]">正在确认登录身份…</p></main>;
 
   return <main className="garden-page min-h-screen text-[#34402d]"><div className="garden-container mx-auto max-w-5xl px-4 py-5 sm:px-8 sm:py-8">
-    <header className="garden-header mb-5 flex items-start justify-between gap-4 sm:mb-7"><div><div className="flex items-center gap-3"><span className="garden-brand">康复花园</span><button onClick={logout} className="garden-logout">退出登录</button></div><h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">早上好，{currentUser.displayName ?? currentUser.name} <span aria-hidden="true">🌷</span></h1><p className="mt-3 text-base text-[#697662] sm:text-lg">{currentUser.role === "PATIENT" ? "今天也只需要向前走一小步。" : "谢谢你陪伴妈妈的康复。"}</p></div><div className="garden-points"><span>今日积分</span><strong>{points}</strong></div></header>
+    <header className="garden-header mb-5 flex items-start justify-between gap-4 sm:mb-7"><div><div className="flex flex-wrap items-center gap-3"><span className="garden-brand">康复花园</span>{canManageInvites && <a className="garden-logout" href="/manage/invites">家庭邀请管理</a>}<button onClick={logout} className="garden-logout">退出登录</button></div><h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">早上好，{currentUser.displayName ?? currentUser.name} <span aria-hidden="true">🌷</span></h1><p className="mt-3 text-base text-[#697662] sm:text-lg">{currentUser.role === "PATIENT" ? "今天也只需要向前走一小步。" : "谢谢你陪伴妈妈的康复。"}</p></div><div className="garden-points"><span>今日积分</span><strong>{points}</strong></div></header>
 
     <section className="garden-card garden-progress mb-5"><div className="garden-section-heading"><div><span className="garden-kicker">今日进度</span><h2>已完成 {completed.length}/{tasks.length} 项</h2><p>每完成一项，花园就多开一朵小花。</p></div><div className="garden-flowers" aria-label="康复花园">{["🌷", "🌼", "🌸", "🌻", "💐"].map((flower, index) => <span key={flower} className={index < completed.length ? "flower-active" : "flower-muted"}>{flower}</span>)}</div></div></section>
 
