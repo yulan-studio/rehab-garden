@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 type Task = { id: string; title: string; detail: string; icon: string | null; points: number; completed: boolean };
 type AuthUser = { id: string; name: string; displayName?: string | null; role: string; permissions: string[] };
@@ -44,7 +45,6 @@ export default function Home() {
   }, []);
 
   const completed = tasks.filter((task) => task.completed);
-  const points = completed.reduce((total, task) => total + task.points, 0);
   const hasPermission = (permission: string) => currentUser?.permissions.includes(permission) ?? false;
   const canComplete = hasPermission("COMPLETE_TASKS");
   const canRecordFeelings = hasPermission("RECORD_FEELINGS");
@@ -82,9 +82,9 @@ export default function Home() {
   if (!mounted || !currentUser) return <main className="garden-page flex min-h-screen items-center justify-center"><p className="text-[#6f7d63]">正在确认登录身份…</p></main>;
 
   return <main className="garden-page min-h-screen text-[#34402d]"><div className="garden-container mx-auto max-w-5xl px-4 py-5 sm:px-8 sm:py-8">
-    <header className="garden-header mb-5 sm:mb-7"><div className="garden-topbar"><div className="garden-topbar-left"><span className="garden-brand">康复花园</span></div><div className="garden-topbar-right">{canManageInvites && <a className="garden-logout" href="/manage/invites">家庭邀请</a>}<button onClick={logout} className="garden-logout">退出登录</button></div></div><div className="garden-greeting-row mt-5 flex items-end justify-between gap-4"><div><h1 className="garden-greeting">早上好，{currentUser.displayName ?? currentUser.name} <span aria-hidden="true">🌷</span></h1><p className="mt-2 text-sm text-[#697662] sm:text-base">{currentUser.role === "PATIENT" ? "今天也只需要向前走一小步。" : "谢谢你陪伴妈妈的康复。"}</p></div><div className="garden-points"><span>今日积分</span><strong>{points}</strong></div></div></header>
+    <header className="garden-header mb-5 sm:mb-7"><div className="garden-topbar"><div className="garden-topbar-left"><span className="garden-brand">康复花园</span></div><div className="garden-topbar-right">{canManageInvites && <a className="garden-logout" href="/manage/invites">家庭邀请</a>}<button onClick={logout} className="garden-logout">退出登录</button></div></div><div className="garden-greeting-row mt-5"><h1 className="garden-greeting">早上好，{currentUser.displayName ?? currentUser.name}</h1><p className="mt-2 text-sm text-[#697662] sm:text-base">{currentUser.role === "PATIENT" ? "今天也只需要向前走一小步。" : "谢谢你陪伴妈妈的康复。"}</p></div></header>
 
-    <section className="garden-card garden-progress mb-5"><div className="garden-section-heading"><div><span className="garden-kicker">今日进度</span><h2>已完成 {completed.length}/{tasks.length} 项</h2><p>每完成一项，花园就多开一朵小花。</p></div><div className="garden-flowers" aria-label="康复花园"><div className="flower-ground">{[0, 1, 2].map((index) => <span key={index} className={`illustrated-flower ${index < completed.length ? "flower-active" : "flower-muted"}`}><i className="flower-head" /><i className="flower-stem" /><i className="flower-leaf" /></span>)}<i className="ground-flower ground-flower-one" /><i className="ground-flower ground-flower-two" /></div></div></div></section>
+    <section className="garden-card garden-progress mb-5"><div className="garden-section-heading"><div><span className="garden-kicker">今日进度</span><h2>已完成 {completed.length}/{tasks.length} 项</h2><p>每完成一项，花园就多开一朵小花。</p></div><div className="garden-flowers" aria-label="康复花园"><Image src="/rehab-garden-progress-flowers.png" alt="三朵盛开的郁金香和一片小草地" width={720} height={480} /></div></div></section>
 
     {message && <div className="garden-notice mb-5">{message}</div>}
     {error && <div className="garden-error mb-5">{error}</div>}
