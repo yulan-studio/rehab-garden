@@ -217,8 +217,13 @@ main.min-h-screen > div.mx-auto.max-w-4xl > p:first-child { margin: 0; color: #5
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between a[href="/"] { flex: 0 0 auto; border: 1px solid #a9c18f; border-radius: 999px; background: #8eaf70; padding: .65rem 1rem; color: white; font-size: .82rem; font-weight: 800; text-decoration: none; }
 main.min-h-screen > div.mx-auto.max-w-4xl > p:first-child { display: none; }
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1 { font-size: 0; }
-main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1::after { content: "家庭邀请"; font-size: 1.8rem; }
+main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between { margin-top: 0 !important; }
+main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between { position: relative; }
+main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between > a[href="/"] { position: absolute; top: 0; right: 0; display: inline-flex; border: 1px solid #b7c79d; border-radius: 999px; background: rgba(255,255,255,.75); padding: .45rem .85rem; color: #597247; font-size: .78rem; font-weight: 700; text-decoration: none; }
+main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between > a[href="/"]:hover { background: #eef6e6; }
+main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1::after { content: "家庭邀请"; font-size: 1.875rem; }
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-7.grid > section > p:first-child { display: none; }
+main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between + p { margin-top: .5rem; }
 .garden-page section:nth-of-type(2) article > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 1rem; }
 .garden-page section:nth-of-type(2) article > div > button { align-self: center; border-left: 1px solid #eee6d8; padding-left: 1rem; }
 .garden-page section:nth-of-type(2) { margin-right: .75rem; margin-left: .75rem; border-radius: 1.35rem; background: rgba(246,250,239,.78); padding: 1.15rem; }
