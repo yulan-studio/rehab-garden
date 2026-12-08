@@ -188,6 +188,7 @@ main.min-h-screen > div.mx-auto.max-w-4xl { width: auto !important; max-width: 5
 .garden-page > div.mx-auto.max-w-3xl { padding-right: 1.25rem; padding-left: 1.25rem; }
 .garden-page > div.mx-auto.max-w-3xl > div:first-child { position: relative; padding-right: .75rem; padding-left: 0; }
 .garden-page > div.mx-auto.max-w-3xl > div:first-child > div:first-child { transform: translateX(-.75rem); }
+.garden-page > div.mx-auto.max-w-3xl > div:first-child > div:first-child > p { display: none; }
 .garden-page > div.mx-auto.max-w-3xl > .mt-7 { gap: 1rem; }
 .garden-page > div.mx-auto.max-w-3xl > .mt-7 > article { border: 1px solid #e7eadf; background: rgba(255,255,255,.82); padding: 1rem; color: #53634b; font-size: .82rem; box-shadow: 0 4px 12px rgba(112,136,91,.06); }
 .garden-page > div.mx-auto.max-w-3xl > .mt-7 > article > h2 { color: #53634b; font-size: .95rem; }
@@ -197,7 +198,8 @@ main.min-h-screen > div.mx-auto.max-w-4xl { width: auto !important; max-width: 5
 .history-week-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; color: #697662; font-size: .8rem; }
 .history-week-toolbar button { border: 1px solid #b7ca9e; border-radius: 999px; background: #fffdf8; padding: .5rem .8rem; color: #597247; font-size: .78rem; font-weight: 700; }
 .history-week-toolbar button:disabled { cursor: not-allowed; opacity: .4; }
-.garden-page > div.mx-auto.max-w-3xl > .mt-5.grid { gap: .75rem; }
+.garden-page > div.mx-auto.max-w-3xl > .history-week-toolbar { transform: translateY(-.35rem); }
+.garden-page > div.mx-auto.max-w-3xl > .mt-5.grid { gap: 1.5rem !important; row-gap: 1.5rem !important; margin-top: 1.75rem !important; }
 .garden-page > div.mx-auto.max-w-3xl > .mt-5.grid > article { border: 1px solid #e7eadf; border-radius: 1.25rem; background: rgba(255,255,255,.9); padding: .85rem 1rem; color: #53634b; font-size: .78rem; box-shadow: 0 3px 10px rgba(112,136,91,.05); }
 .garden-page > div.mx-auto.max-w-3xl > .mt-5.grid > article > h2 { color: #53634b; font-size: .9rem; }
 .garden-page > div.mx-auto.max-w-3xl > .mt-5.grid > article > div { margin-top: .65rem; border-radius: .9rem; padding: .65rem .75rem; }
@@ -213,6 +215,10 @@ main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-betw
 main.min-h-screen > div.mx-auto.max-w-4xl > p:first-child { margin: 0; color: #5f8050; font-size: .78rem; font-weight: 800; letter-spacing: .14em; }
 .garden-page.garden-subpage > div > .flex.items-center.justify-between .garden-logout,
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between a[href="/"] { flex: 0 0 auto; border: 1px solid #a9c18f; border-radius: 999px; background: #8eaf70; padding: .65rem 1rem; color: white; font-size: .82rem; font-weight: 800; text-decoration: none; }
+main.min-h-screen > div.mx-auto.max-w-4xl > p:first-child { display: none; }
+main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1 { font-size: 0; }
+main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1::after { content: "家庭邀请"; font-size: 1.8rem; }
+main.min-h-screen > div.mx-auto.max-w-4xl > .mt-7.grid > section > p:first-child { display: none; }
 .garden-page section:nth-of-type(2) article > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 1rem; }
 .garden-page section:nth-of-type(2) article > div > button { align-self: center; border-left: 1px solid #eee6d8; padding-left: 1rem; }
 .garden-page section:nth-of-type(2) { margin-right: .75rem; margin-left: .75rem; border-radius: 1.35rem; background: rgba(246,250,239,.78); padding: 1.15rem; }
