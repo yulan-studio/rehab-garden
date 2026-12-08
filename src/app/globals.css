@@ -62,6 +62,7 @@ body {
 .garden-brand { color: #38502d; font-size: 2rem; font-weight: 900; letter-spacing: .08em; text-shadow: 0 2px 0 rgba(255,255,255,.65); }
 .garden-greeting { color: #43543a; font-size: 1.55rem; font-weight: 800; letter-spacing: -.02em; }
 .garden-greeting-row { padding-left: .15rem; }
+.garden-greeting-row { transform: translateY(1rem); }
 .garden-logout { display: inline-flex; border: 1px solid #b7c79d; border-radius: 999px; color: #597247; background: rgba(255,255,255,.75); padding: .45rem .85rem; font-size: .78rem; font-weight: 700; text-decoration: none; transition: background .2s, transform .2s; }
 .garden-logout:hover { background: #eef6e6; transform: translateY(-1px); }
 .garden-topbar-right a[href="/manage/exercises"] { font-size: 0 !important; text-indent: -9999px; overflow: hidden; }
@@ -223,6 +224,9 @@ main.min-h-screen > div.mx-auto.max-w-4xl { width: auto !important; max-width: 5
 .garden-page > div.mx-auto.max-w-3xl > div:first-child { position: relative; padding-right: .75rem; padding-left: 0; }
 .garden-page > div.mx-auto.max-w-3xl > div:first-child > div:first-child { transform: translateX(-.75rem); }
 .garden-page > div.mx-auto.max-w-3xl > div:first-child > div:first-child > p { display: none; }
+.garden-page > div.mx-auto.max-w-4xl > div:first-child { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.garden-page > div.mx-auto.max-w-4xl > div:first-child > div:first-child > p { display: none; }
+.garden-page > div.mx-auto.max-w-4xl > div:first-child > a.garden-logout { top: .75rem !important; right: 0 !important; width: 5.25rem !important; min-width: 5.25rem; max-width: 5.25rem; height: 2rem !important; min-height: 2rem; max-height: 2rem; box-sizing: border-box; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; font-family: Arial, "Microsoft YaHei", sans-serif; font-size: .78rem !important; line-height: 1 !important; }
 .garden-page > div.mx-auto.max-w-3xl > .mt-7 { gap: 1rem; }
 .garden-page > div.mx-auto.max-w-3xl > .mt-7 > article { border: 1px solid #e7eadf; background: rgba(255,255,255,.82); padding: 1rem; color: #53634b; font-size: .82rem; box-shadow: 0 4px 12px rgba(112,136,91,.06); }
 .garden-page > div.mx-auto.max-w-3xl > .mt-7 > article > h2 { color: #53634b; font-size: .95rem; }
