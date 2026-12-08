@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack",
+    "build": "prisma generate && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "seed:users": "tsx scripts/seed-users.ts"
@@ -14,6 +14,7 @@
     "@prisma/client": "^7.10.1",
     "dotenv": "^18.0.10",
     "mariadb": "^3.5.5",
+    "prisma": "^7.10.1",
     "next": "16.5.0",
     "qrcode.react": "^4.2.0",
     "react": "19.3.1",
@@ -26,7 +27,6 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
-    "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5"
