@@ -150,6 +150,9 @@ body {
 .family-message strong { color: #8a573f; font-size: .85rem; }
 .family-message time { color: #aa8d7c; font-size: .7rem; }
 .family-message p { margin-top: .35rem; color: #5f5149; font-size: .9rem; line-height: 1.6; }
+.mood-share-list { display: grid; gap: .75rem; padding-top: 1rem; }
+.mood-share-list label { display: flex; align-items: center; gap: .6rem; color: #53634b; font-size: .9rem; }
+.mood-share-list input { height: 1.1rem; width: 1.1rem; accent-color: #8eaf70; }
 .garden-page section:nth-of-type(2) article > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 1rem; }
 .garden-page section:nth-of-type(2) article > div > button { align-self: center; border-left: 1px solid #eee6d8; padding-left: 1rem; }
 .garden-page section:nth-of-type(2) { margin-right: .75rem; margin-left: .75rem; border-radius: 1.35rem; background: rgba(246,250,239,.78); padding: 1.15rem; }

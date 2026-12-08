@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import FamilyMessages from "@/components/family-messages";
+import MoodSharing from "@/components/mood-sharing";
+import ProgressFlowers from "@/components/progress-flowers";
 
 type Task = { id: string; title: string; detail: string; icon: string | null; points: number; completed: boolean };
 type AuthUser = { id: string; name: string; displayName?: string | null; role: string; permissions: string[] };
@@ -86,7 +87,7 @@ export default function Home() {
   return <main className="garden-page home-page min-h-screen text-[#34402d]"><div className="garden-container mx-auto max-w-5xl px-4 py-5 sm:px-8 sm:py-8">
     <header className="garden-header mb-5 sm:mb-7"><div className="garden-topbar"><div className="garden-topbar-left"><span className="garden-brand">康复花园</span></div><div className="garden-topbar-right">{canManageInvites && <a className="garden-logout" href="/manage/invites">家庭邀请</a>}{canCreateExercise && <a className="garden-logout" href="/manage/exercises">添加训练</a>}<button onClick={logout} className="garden-logout">退出登录</button></div></div><div className="garden-greeting-row mt-5"><h1 className="garden-greeting">早上好，{currentUser.displayName ?? currentUser.name}</h1><p className="mt-2 text-sm text-[#697662] sm:text-base">{currentUser.role === "PATIENT" ? "今天也只需要向前走一小步。" : "谢谢你陪伴妈妈的康复。"}</p></div></header>
 
-    <section className="garden-card garden-progress mb-5"><div className="garden-section-heading"><div><span className="garden-kicker">今日进度</span><h2>已完成 {completed.length}/{tasks.length} 项</h2><p>每完成一项，花园就多开一朵小花。</p></div><div className="garden-flowers" aria-label="康复花园"><Image src="/rehab-garden-progress-flowers.png" alt="三朵盛开的郁金香和一片小草地" width={720} height={480} /></div></div></section>
+    <section className="garden-card garden-progress mb-5"><div className="garden-section-heading"><div><span className="garden-kicker">今日进度</span><h2>已完成 {completed.length}/{tasks.length} 项</h2><p>每完成一项，花园就多开一朵小花。</p></div><div className="garden-flowers" aria-label="康复花园"><ProgressFlowers completed={completed.length} /></div></div></section>
 
     {message && <div className="garden-notice mb-5">{message}</div>}
     {error && <div className="garden-error mb-5">{error}</div>}
@@ -97,6 +98,7 @@ export default function Home() {
 
     {canSendEncouragement && <section className="garden-card garden-family"><div className="garden-card-heading"><div><span className="garden-kicker kicker-orange">家人鼓励</span><h2>给妈妈留一句话</h2><p>写一句温柔的话，为今天加一点力量。</p></div></div><textarea aria-label="鼓励留言" value={messageText} onChange={(event) => setMessageText(event.target.value)} maxLength={240} placeholder="写下想对妈妈说的话……" /><button onClick={saveMessage} className="garden-orange-button">{messageSaved ? "已送达 ✓" : "送出鼓励"}</button></section>}
 
+    <MoodSharing isPatient={currentUser.role === "PATIENT"} canView={hasPermission("VIEW_FEELINGS")} />
     <FamilyMessages canSend={canSendEncouragement} isPatient={currentUser.role === "PATIENT"} />
     <p className="garden-disclaimer">请按照医生或物理治疗师给出的计划练习。感到明显不适时，请先停止并联系医护人员。</p>
   </div></main>;
