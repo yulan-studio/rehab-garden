@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import FamilyMessages from "@/components/family-messages";
 
 type Task = { id: string; title: string; detail: string; icon: string | null; points: number; completed: boolean };
 type AuthUser = { id: string; name: string; displayName?: string | null; role: string; permissions: string[] };
@@ -96,6 +97,7 @@ export default function Home() {
 
     {canSendEncouragement && <section className="garden-card garden-family"><div className="garden-card-heading"><div><span className="garden-kicker kicker-orange">家人鼓励</span><h2>给妈妈留一句话</h2><p>写一句温柔的话，为今天加一点力量。</p></div></div><textarea aria-label="鼓励留言" value={messageText} onChange={(event) => setMessageText(event.target.value)} maxLength={240} placeholder="写下想对妈妈说的话……" /><button onClick={saveMessage} className="garden-orange-button">{messageSaved ? "已送达 ✓" : "送出鼓励"}</button></section>}
 
+    <FamilyMessages canSend={canSendEncouragement} isPatient={currentUser.role === "PATIENT"} />
     <p className="garden-disclaimer">请按照医生或物理治疗师给出的计划练习。感到明显不适时，请先停止并联系医护人员。</p>
   </div></main>;
 }

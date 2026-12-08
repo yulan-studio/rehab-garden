@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/auth";
 
 function dayStart() {
   const date = new Date();
@@ -16,6 +17,8 @@ async function getPatient() {
 }
 
 export async function GET() {
+  const viewer = await getCurrentUser();
+  if (!viewer) return NextResponse.json({ error: "请先登录" }, { status: 401 });
   const user = await getPatient();
   const date = dayStart();
 
@@ -39,6 +42,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const viewer = await getCurrentUser();
+  if (!viewer?.permissions.some((item) => item.permission === "COMPLETE_TASKS")) return NextResponse.json({ error: "只有妈妈可以记录训练完成情况" }, { status: 403 });
   const body = await request.json() as { taskId?: string; completed?: boolean };
   if (!body.taskId || typeof body.completed !== "boolean") {
     return NextResponse.json({ error: "taskId 和 completed 是必需的" }, { status: 400 });
