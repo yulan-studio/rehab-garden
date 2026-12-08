@@ -5,7 +5,7 @@
 
 */
 -- AlterTable
-ALTER TABLE `user` ADD COLUMN `inviteCode` VARCHAR(191) NULL;
+ALTER TABLE `User` ADD COLUMN `inviteCode` VARCHAR(191) NULL;
 
 -- CreateIndex
 CREATE UNIQUE INDEX `User_inviteCode_key` ON `User`(`inviteCode`);

@@ -1,5 +1,5 @@
 -- AlterTable
-ALTER TABLE `user` ADD COLUMN `displayName` VARCHAR(191) NULL,
+ALTER TABLE `User` ADD COLUMN `displayName` VARCHAR(191) NULL,
     ADD COLUMN `relationship` VARCHAR(191) NULL;
 
 -- CreateTable
