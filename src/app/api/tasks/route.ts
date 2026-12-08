@@ -1,12 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
-const defaultExercises = [
-  { title: "脚踝活动", description: "轻轻活动脚踝，帮助身体醒来", icon: "🦶", points: 2 },
-  { title: "坐姿深呼吸", description: "慢慢吸气，再慢慢呼气", icon: "🌿", points: 2 },
-  { title: "短距离走动", description: "按照治疗师允许的范围走一小段", icon: "🚶", points: 3 },
-];
-
 function dayStart() {
   const date = new Date();
   date.setHours(0, 0, 0, 0);
@@ -24,19 +18,6 @@ async function getPatient() {
 export async function GET() {
   const user = await getPatient();
   const date = dayStart();
-
-  for (const item of defaultExercises) {
-    const exercise = await prisma.exercise.upsert({
-      where: { id: `default-${item.title}` },
-      update: item,
-      create: { id: `default-${item.title}`, ...item },
-    });
-    await prisma.dailyTask.upsert({
-      where: { userId_exerciseId_date: { userId: user.id, exerciseId: exercise.id, date } },
-      update: {},
-      create: { userId: user.id, exerciseId: exercise.id, date },
-    });
-  }
 
   const tasks = await prisma.dailyTask.findMany({
     where: { userId: user.id, date },

@@ -55,6 +55,8 @@ body {
 .garden-greeting-row { padding-left: .15rem; }
 .garden-logout { display: inline-flex; border: 1px solid #b7c79d; border-radius: 999px; color: #597247; background: rgba(255,255,255,.75); padding: .45rem .85rem; font-size: .78rem; font-weight: 700; text-decoration: none; transition: background .2s, transform .2s; }
 .garden-logout:hover { background: #eef6e6; transform: translateY(-1px); }
+.garden-topbar-right a[href="/manage/exercises"] { font-size: 0; }
+.garden-topbar-right a[href="/manage/exercises"]::after { content: "训练计划"; font-size: .78rem; }
 .garden-points { display: flex; align-items: center; gap: .5rem; border-radius: 1rem; background: rgba(255,255,255,.82); padding: .75rem .9rem; box-shadow: 0 8px 24px rgba(102,87,53,.08); white-space: nowrap; }
 .garden-points span { color: #7b856f; font-size: .72rem; }
 .garden-points strong { color: #d57d4c; font-size: 1.45rem; }
