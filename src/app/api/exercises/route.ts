@@ -15,8 +15,8 @@ export async function POST(request: Request) {
 export async function GET() {
   const user = await getCurrentUser();
   if (!user?.permissions.some((item) => item.permission === "CREATE_OFFICIAL_EXERCISE")) return NextResponse.json({ error: "没有查看正式康复练习的权限" }, { status: 403 });
-  const exercises = await prisma.exercise.findMany({ orderBy: { createdAt: "desc" } });
-  return NextResponse.json({ exercises });
+  const exercises = await prisma.exercise.findMany({ include: { dailyTasks: { select: { id: true } } }, orderBy: { createdAt: "desc" } });
+  return NextResponse.json({ exercises: exercises.map(({ dailyTasks, ...exercise }) => ({ ...exercise, hasHistory: dailyTasks.length > 0 })) });
 }
 
 export async function DELETE(request: Request) {
