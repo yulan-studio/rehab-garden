@@ -1,12 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-
-function dayStart() {
-  const date = new Date();
-  date.setHours(0, 0, 0, 0);
-  return date;
-}
+import { beijingDayStart } from "@/lib/beijing-time";
 
 async function getPatient() {
   return prisma.user.upsert({
@@ -20,7 +15,7 @@ export async function GET() {
   const viewer = await getCurrentUser();
   if (!viewer) return NextResponse.json({ error: "请先登录" }, { status: 401 });
   const user = await getPatient();
-  const date = dayStart();
+  const date = beijingDayStart();
 
   const tasks = await prisma.dailyTask.findMany({
     where: { userId: user.id, date },

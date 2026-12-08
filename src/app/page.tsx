@@ -26,6 +26,13 @@ export default function Home() {
   const [moodSaved, setMoodSaved] = useState(false);
   const [messageText, setMessageText] = useState("");
   const [messageSaved, setMessageSaved] = useState(false);
+  const [timeGreeting, setTimeGreeting] = useState("早上好");
+
+  useEffect(() => {
+    const hour = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hour12: false, timeZone: "Asia/Shanghai" }).format(new Date()));
+    const timer = window.setTimeout(() => setTimeGreeting(hour >= 5 && hour < 12 ? "早上好" : hour >= 12 && hour < 18 ? "下午好" : "晚上好"), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -88,7 +95,7 @@ export default function Home() {
   const planHint = currentUser.role === "PATIENT" ? "给自己一点温柔的练习。" : currentUser.role === "CLINICIAN" ? "用专业的陪伴，帮助妈妈一步一步恢复力量。" : "陪妈妈完成今天的小练习，把每一步都变成温柔的鼓励。";
 
   return <main className="garden-page home-page min-h-screen text-[#34402d]"><div className="garden-container mx-auto max-w-5xl px-4 py-5 sm:px-8 sm:py-8">
-    <header className="garden-header mb-5 sm:mb-7"><div className="garden-topbar"><div className="garden-topbar-left"><span className="garden-brand">康复花园</span></div><div className="garden-topbar-right">{canManageInvites && <a className="garden-logout" href="/manage/invites">家庭邀请</a>}{canCreateExercise && <a className="garden-logout" href="/manage/exercises">添加训练</a>}{currentUser.id === "family-daughter" && <a className="garden-logout" href="/history">康复历史</a>}<button onClick={logout} className="garden-logout">退出登录</button></div></div><div className="garden-greeting-row mt-5"><h1 className="garden-greeting">早上好，{currentUser.displayName ?? currentUser.name}</h1><p className="mt-2 text-sm text-[#697662] sm:text-base">{currentUser.role === "PATIENT" ? "今天也只需要向前走一小步。" : "谢谢你陪伴妈妈的康复。"}</p></div></header>
+    <header className="garden-header mb-5 sm:mb-7"><div className="garden-topbar"><div className="garden-topbar-left"><span className="garden-brand">康复花园</span></div><div className="garden-topbar-right">{canManageInvites && <a className="garden-logout" href="/manage/invites">家庭邀请</a>}{canCreateExercise && <a className="garden-logout" href="/manage/exercises">添加训练</a>}{currentUser.id === "family-daughter" && <a className="garden-logout" href="/history">康复历史</a>}<button onClick={logout} className="garden-logout">退出登录</button></div></div><div className="garden-greeting-row mt-5"><h1 className="garden-greeting">{timeGreeting}，{currentUser.displayName ?? currentUser.name}</h1><p className="mt-2 text-sm text-[#697662] sm:text-base">{currentUser.role === "PATIENT" ? "今天也只需要向前走一小步。" : "谢谢你陪伴妈妈的康复。"}</p></div></header>
 
     <section className="garden-card garden-progress mb-5"><div className="garden-section-heading"><div><span className="garden-kicker">今日进度</span><h2>已完成 {completed.length}/{tasks.length} 项</h2><p>每完成一项，花园就多开一朵小花。</p></div><div className="garden-flowers" aria-label="康复花园"><ProgressFlowers completed={completed.length} /></div></div></section>
 
