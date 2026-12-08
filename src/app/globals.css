@@ -25,12 +25,16 @@ body {
   font-family: Arial, "Microsoft YaHei", sans-serif;
 }
 
+.garden-page input,
+.garden-page textarea { font-family: Arial, "Microsoft YaHei", sans-serif; font-size: .9rem !important; }
+
 .garden-page { position: relative; overflow: hidden; background: linear-gradient(180deg, #eef7e5 0%, #f3f8eb 34%, #fff8ee 62%, #f4f7e9 100%); }
 .garden-page::before, .garden-page::after { display: none; }
 .home-page::after { display: block; position: absolute; top: -2rem; right: -1rem; width: min(135vw, 95rem); height: 40rem; content: ""; background: url("/rehab-garden-corner.png") right top / contain no-repeat; opacity: .94; pointer-events: none; }
 .garden-container { position: relative; z-index: 1; }
 .garden-page > div.mx-auto.max-w-4xl { padding-right: 1.25rem; padding-left: 1.25rem; }
-.garden-page > div.mx-auto.max-w-4xl > div:first-child { padding-right: .75rem; padding-left: .75rem; }
+.garden-page > div.mx-auto.max-w-4xl > div:first-child { position: relative; padding-right: .75rem; padding-left: .75rem; }
+.garden-page > div.mx-auto.max-w-4xl > div:first-child > a.garden-logout { position: absolute; top: 0; right: .75rem; }
 .garden-page > div.mx-auto.max-w-4xl > p.text-\[\#697662\] { display: none; }
 .garden-page > div.mx-auto.max-w-4xl > section:first-of-type { margin-right: .75rem; margin-left: .75rem; }
 .garden-page > div.mx-auto.max-w-4xl > section:first-of-type label { font-size: .9rem; }
@@ -45,7 +49,12 @@ body {
 .garden-page > div.mx-auto.max-w-4xl > section:first-of-type > .grid > label:nth-child(2) { border-left: 1px solid #dfe6d6; padding-left: 2rem; }
 .garden-page > div.mx-auto.max-w-4xl > section:first-of-type input,
 .garden-page > div.mx-auto.max-w-4xl > section:first-of-type textarea,
-.garden-page > div.mx-auto.max-w-4xl > section:first-of-type select { font-size: .9rem; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type select { font-size: .9rem !important; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type input::placeholder,
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type textarea::placeholder { font-size: .9rem; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type input,
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type textarea { font-size: .9rem !important; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type textarea { min-height: 6.5rem !important; }
 .garden-header { position: relative; min-height: 13rem; padding: .9rem 1.35rem 1.35rem; }
 .garden-topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
 .garden-topbar-left { min-width: 0; }
