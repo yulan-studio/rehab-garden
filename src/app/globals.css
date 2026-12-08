@@ -148,6 +148,9 @@ main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-betw
 .garden-notice, .garden-error { border-radius: 1rem; padding: .8rem 1rem; text-align: center; font-size: .88rem; }
 .garden-notice { background: #fff0dc; color: #9a6847; }
 .garden-error { background: #ffe9dc; color: #a25538; }
+.garden-error { font-size: .75rem !important; color: #b34d3d !important; }
+.garden-family > p.mt-3.text-\[\#a25538\] { color: #b34d3d !important; font-size: .75rem !important; line-height: 1.45; }
+.garden-page > div > p.mt-5.rounded-xl.text-\[\#a25538\] { color: #b34d3d !important; font-size: .75rem !important; line-height: 1.45; }
 .garden-loading { padding: 1.2rem 0 0; color: #8b9582; text-align: center; }
 .feelings-grid { display: grid; gap: 1rem; padding-top: 1.1rem; }
 .feelings-grid label { color: #69715f; font-size: .85rem; font-weight: 700; }
