@@ -36,8 +36,8 @@ export async function POST(request: Request) {
 export async function GET() {
   const viewer = await getCurrentUser();
   if (!viewer) return NextResponse.json({ error: "请先登录" }, { status: 401 });
-  const log = await prisma.moodLog.findFirst({ where: { userId: "demo-patient", OR: [{ userId: viewer.id }, { shares: { some: { userId: viewer.id, canView: true } } }] }, orderBy: { date: "desc" } });
-  return NextResponse.json({ log });
+  const logs = await prisma.moodLog.findMany({ where: { userId: "demo-patient", OR: [{ userId: viewer.id }, { shares: { some: { userId: viewer.id, canView: true } } }] }, orderBy: { date: "desc" } });
+  return NextResponse.json({ logs });
 }
 
 export async function PATCH(request: Request) {
