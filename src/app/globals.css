@@ -90,6 +90,10 @@ body {
 .garden-family > .garden-orange-button { grid-column: 2; grid-row: 2; margin-top: 1rem; }
 .garden-section-heading, .garden-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(132,114,83,.15); }
 .garden-progress .garden-section-heading { border-bottom: 0; }
+.garden-progress .garden-flowers { align-self: center; justify-content: center; }
+@media (min-width: 481px) {
+  .garden-progress .garden-flowers { transform: translateY(.5rem); }
+}
 .garden-section-heading h2, .garden-card-heading h2 { margin-top: .7rem; color: #35452f; font-size: 1.35rem; font-weight: 800; }
 .garden-section-heading p, .garden-card-heading p { margin-top: .35rem; color: #75806d; font-size: .9rem; line-height: 1.55; }
 .garden-family h2 { color: #614738; }
@@ -275,6 +279,7 @@ main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-betw
   .garden-points strong { font-size: 1.2rem; }
   .garden-section-heading { align-items: flex-start; flex-direction: column; }
   .garden-flowers { min-width: 0; width: 100%; align-self: stretch; justify-content: center; }
+  .garden-progress .garden-flowers { align-self: center; width: 100%; justify-content: center; }
   .garden-page section:nth-of-type(2) article > div { grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
   .garden-page section:nth-of-type(2) article > div > button { padding-left: .65rem; }
   .garden-page section:nth-of-type(2) { margin-right: .25rem; margin-left: .25rem; padding: .85rem; }
