@@ -64,10 +64,16 @@ body {
 .garden-greeting-row { padding-left: .15rem; }
 .garden-logout { display: inline-flex; border: 1px solid #b7c79d; border-radius: 999px; color: #597247; background: rgba(255,255,255,.75); padding: .45rem .85rem; font-size: .78rem; font-weight: 700; text-decoration: none; transition: background .2s, transform .2s; }
 .garden-logout:hover { background: #eef6e6; transform: translateY(-1px); }
-.garden-topbar-right a[href="/manage/exercises"] { font-size: 0 !important; }
-.garden-topbar-right a[href="/manage/exercises"]::after { content: "训练计划"; font-size: .78rem; }
+.garden-topbar-right a[href="/manage/exercises"] { font-size: 0 !important; text-indent: -9999px; overflow: hidden; }
+.garden-topbar-right a[href="/manage/exercises"]::after { content: "训练计划"; display: block; font-size: .78rem; text-indent: 0; }
 .garden-topbar-right a[href="/manage/exercises"],
 .garden-topbar-right button.garden-logout { display: inline-flex; width: 5.25rem !important; min-width: 5.25rem; max-width: 5.25rem; height: 2rem; min-height: 2rem; box-sizing: border-box; align-items: center; justify-content: center; padding: .45rem .65rem; font-size: .78rem; }
+.garden-topbar-right a.garden-logout { width: 5.25rem !important; min-width: 5.25rem; max-width: 5.25rem; height: 2rem; min-height: 2rem; box-sizing: border-box; align-items: center; justify-content: center; padding: .45rem .65rem; }
+.garden-topbar-right a.garden-logout,
+.garden-topbar-right button.garden-logout { flex: 0 0 5.25rem !important; width: 5.25rem !important; height: 2rem !important; min-height: 2rem !important; max-height: 2rem; box-sizing: border-box; margin: 0; padding: 0 !important; border: 1px solid #b7c79d; border-radius: 999px; font-family: inherit; font-size: .78rem; font-weight: 700; line-height: 1; appearance: none; }
+.garden-topbar-right a.garden-logout { flex: 0 0 5.25rem !important; width: 5.25rem !important; height: 2rem !important; min-height: 2rem !important; max-height: 2rem; box-sizing: border-box; margin: 0; padding: 0 !important; line-height: 1; }
+.garden-topbar-right a.garden-logout,
+.garden-topbar-right button.garden-logout { font-family: Arial, "Microsoft YaHei", sans-serif !important; font-size: .78rem !important; font-weight: 700 !important; letter-spacing: 0 !important; line-height: 1 !important; white-space: nowrap; }
 .garden-points { display: flex; align-items: center; gap: .5rem; border-radius: 1rem; background: rgba(255,255,255,.82); padding: .75rem .9rem; box-shadow: 0 8px 24px rgba(102,87,53,.08); white-space: nowrap; }
 .garden-points span { color: #7b856f; font-size: .72rem; }
 .garden-points strong { color: #d57d4c; font-size: 1.45rem; }
