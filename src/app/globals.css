@@ -185,6 +185,7 @@ main:has(form) form button { display: block; width: 100%; min-height: 3rem; marg
 main:has(form) form button:hover:not(:disabled) { filter: brightness(.95); transform: translateY(-1px); }
 main:has(form) { background: linear-gradient(180deg, #eef7e5 0%, #f3f8eb 42%, #fffaf3 100%) !important; }
 main[class*="bg-[#fffaf3]"] { min-height: 100vh; background: linear-gradient(180deg, #eef7e5 0%, #f3f8eb 42%, #fffaf3 100%) !important; }
+html:has(main form), body:has(main form) { min-height: 100%; background: linear-gradient(180deg, #eef7e5 0%, #f3f8eb 42%, #fffaf3 100%) !important; }
 main:has(form) > section > p:last-child { margin-top: 2.25rem !important; }
 main:has(form) h1 + p { margin-top: 2rem !important; }
 .login-code-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; }
