@@ -88,6 +88,7 @@ body {
 .garden-kicker { display: inline-flex; border-radius: 999px; background: #f1f8e8; color: #6a8c52; padding: .38rem .75rem; font-size: .78rem; font-weight: 800; }
 .kicker-peach { background: #fff0e7; color: #ba7656; }
 .kicker-blue { background: #edf6f8; color: #668d9b; }
+.kicker-green { background: #e7f0d8; color: #597247; }
 .kicker-orange { background: #ffe6d4; color: #b96d48; }
 .garden-flowers { display: flex; align-items: end; min-width: 16rem; border-radius: 1rem; background: rgba(255,255,255,.34); padding: .45rem .6rem .25rem; }
 .garden-flowers img { display: block; width: 100%; max-width: 22rem; height: auto; object-fit: contain; }
@@ -151,6 +152,7 @@ body {
 .family-message time { color: #aa8d7c; font-size: .7rem; }
 .family-message p { margin-top: .35rem; color: #5f5149; font-size: .9rem; line-height: 1.6; }
 .therapist-message-card textarea { display: block; width: 100%; min-height: 5rem; margin-top: 1rem; box-sizing: border-box; border: 1px solid #dfe6d6; border-radius: .9rem; background: #fffdfa; padding: .8rem; color: #53634b; }
+.therapist-message-card .garden-green-button { display: block; width: 100%; box-sizing: border-box; margin-top: .75rem; }
 .therapist-message-card { margin-top: 1.25rem; border-left: 5px solid #9bbd78; }
 .therapist-message-list { display: grid; gap: .55rem; max-height: 11rem; margin-top: 1rem; overflow-y: auto; padding-right: .25rem; scrollbar-width: thin; }
 .therapist-message-list article { border-radius: .9rem; background: rgba(255,255,255,.72); padding: .7rem .85rem; }

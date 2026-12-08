@@ -1,9 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 type Message = { id: string; author: string; content: string; createdAt: string };
-type Props = { canSend: boolean; isPatient: boolean };
-export default function FamilyMessages({ canSend, isPatient }: Props) {
-  const canView = canSend || isPatient;
+type Props = { canSend: boolean; isPatient: boolean; canView: boolean };
+export default function FamilyMessages({ canSend, isPatient, canView }: Props) {
   const [messages, setMessages] = useState<Message[]>([]); const [content, setContent] = useState(""); const [saved, setSaved] = useState(false); const [error, setError] = useState("");
   useEffect(() => { if (!canView) return; fetch("/api/messages").then(async (response) => { if (!response.ok) throw new Error("留言加载失败"); const data = await response.json() as { messages: Message[] }; setMessages(data.messages); }).catch((err) => setError(err instanceof Error ? err.message : "留言加载失败")); }, [canView]);
   async function send() { if (!content.trim()) return; setError(""); const response = await fetch("/api/messages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content }) }); const data = await response.json() as { message?: Message; error?: string; detail?: string }; if (!response.ok || !data.message) { setError(data.detail ?? data.error ?? "留言保存失败"); return; } setMessages((items) => [data.message!, ...items]); setContent(""); setSaved(true); }

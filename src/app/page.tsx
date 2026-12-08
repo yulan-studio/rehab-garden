@@ -103,7 +103,7 @@ export default function Home() {
 
     <MoodSharing isPatient={currentUser.role === "PATIENT"} canView={hasPermission("VIEW_FEELINGS")} />
     {(currentUser.id === "family-daughter" || currentUser.id === "clinician-main") && <TherapistMessages userId={currentUser.id} />}
-    <FamilyMessages canSend={canSendEncouragement} isPatient={currentUser.role === "PATIENT"} />
+    <FamilyMessages canSend={canSendEncouragement} isPatient={currentUser.role === "PATIENT"} canView={currentUser.role !== "CLINICIAN" && (canSendEncouragement || currentUser.role === "PATIENT")} />
     <p className="garden-disclaimer">请按照医生或物理治疗师给出的计划练习。感到明显不适时，请先停止并联系医护人员。</p>
   </div></main>;
 }
