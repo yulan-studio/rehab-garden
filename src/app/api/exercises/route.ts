@@ -15,6 +15,26 @@ export async function POST(request: Request) {
 export async function GET() {
   const user = await getCurrentUser();
   if (!user?.permissions.some((item) => item.permission === "CREATE_OFFICIAL_EXERCISE")) return NextResponse.json({ error: "没有查看正式康复练习的权限" }, { status: 403 });
-  const exercises = await prisma.exercise.findMany({ where: { active: true }, orderBy: { createdAt: "desc" } });
+  const exercises = await prisma.exercise.findMany({ orderBy: { createdAt: "desc" } });
   return NextResponse.json({ exercises });
+}
+
+export async function DELETE(request: Request) {
+  const user = await getCurrentUser();
+  if (!user?.permissions.some((item) => item.permission === "CREATE_OFFICIAL_EXERCISE")) return NextResponse.json({ error: "没有删除正式康复练习的权限" }, { status: 403 });
+  const body = await request.json() as { id?: string };
+  if (!body.id) return NextResponse.json({ error: "缺少训练项目 id" }, { status: 400 });
+  const exercise = await prisma.exercise.findUnique({ where: { id: body.id } });
+  if (!exercise) return NextResponse.json({ error: "找不到训练项目" }, { status: 404 });
+  await prisma.exercise.update({ where: { id: body.id }, data: { active: false } });
+  return NextResponse.json({ archived: true, id: body.id });
+}
+
+export async function PATCH(request: Request) {
+  const user = await getCurrentUser();
+  if (!user?.permissions.some((item) => item.permission === "CREATE_OFFICIAL_EXERCISE")) return NextResponse.json({ error: "没有修改正式康复练习的权限" }, { status: 403 });
+  const body = await request.json() as { id?: string; active?: boolean };
+  if (!body.id || typeof body.active !== "boolean") return NextResponse.json({ error: "缺少训练项目或状态" }, { status: 400 });
+  const exercise = await prisma.exercise.update({ where: { id: body.id }, data: { active: body.active } });
+  return NextResponse.json({ exercise });
 }

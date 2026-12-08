@@ -26,9 +26,26 @@ body {
 }
 
 .garden-page { position: relative; overflow: hidden; background: linear-gradient(180deg, #eef7e5 0%, #f3f8eb 34%, #fff8ee 62%, #f4f7e9 100%); }
-.garden-page::before { display: none; }
-.garden-page::after { position: absolute; top: -2rem; right: -1rem; width: min(135vw, 95rem); height: 40rem; content: ""; background: url("/rehab-garden-corner.png") right top / contain no-repeat; opacity: .94; pointer-events: none; }
+.garden-page::before, .garden-page::after { display: none; }
+.home-page::after { display: block; position: absolute; top: -2rem; right: -1rem; width: min(135vw, 95rem); height: 40rem; content: ""; background: url("/rehab-garden-corner.png") right top / contain no-repeat; opacity: .94; pointer-events: none; }
 .garden-container { position: relative; z-index: 1; }
+.garden-page > div.mx-auto.max-w-4xl { padding-right: 1.25rem; padding-left: 1.25rem; }
+.garden-page > div.mx-auto.max-w-4xl > div:first-child { padding-right: .75rem; padding-left: .75rem; }
+.garden-page > div.mx-auto.max-w-4xl > p.text-\[\#697662\] { display: none; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type { margin-right: .75rem; margin-left: .75rem; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type label { font-size: .9rem; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type > label { display: block; width: 100%; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type > label + label { margin-top: 2rem; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type > label > div { width: 100%; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type > label > div > input,
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type > label > div > textarea { width: 100%; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type > .grid { column-gap: 2rem; row-gap: 2.5rem; width: 100%; margin-top: 2.5rem; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type > .grid > label { min-width: 0; padding: .25rem 0; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type > .grid > label:nth-child(2) { border-left: 1px solid #dfe6d6; padding-left: 2rem; }
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type input,
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type textarea,
+.garden-page > div.mx-auto.max-w-4xl > section:first-of-type select { font-size: .9rem; }
 .garden-header { position: relative; min-height: 13rem; padding: .9rem 1.35rem 1.35rem; }
 .garden-topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
 .garden-topbar-left { min-width: 0; }
@@ -97,12 +114,25 @@ body {
 .feelings-grid select { min-height: 3rem; border: 1px solid #e8e1d6; border-radius: .8rem; background: #fffdfa; padding: .7rem; color: #4e5948; }
 .pain-slider { min-height: 2rem; accent-color: #8eaf70; }
 .garden-green-button, .garden-orange-button { min-height: 3rem; border-radius: 999px; padding: .75rem 1.3rem; color: white; font-weight: 800; transition: transform .2s, filter .2s; }
-.garden-green-button { margin-top: 1.2rem; background: #8eaf70; }
+.garden-green-button { margin-top: 1.2rem; border: 0; border-radius: .8rem; background: #8eaf70; box-shadow: none; }
+.exercise-toggle { position: relative; display: inline-flex; align-items: center; width: 3.35rem; height: 1.85rem; justify-content: flex-start; border-radius: 999px; padding: .2rem; transition: background .2s, box-shadow .2s; }
+.exercise-toggle span { position: absolute; overflow: hidden; width: 1px; height: 1px; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.exercise-toggle i { display: block; height: 1.45rem; width: 1.45rem; border-radius: 999px; background: white; box-shadow: 0 1px 4px rgba(0,0,0,.2); transition: transform .2s; }
+.toggle-on { justify-content: flex-end; background: #8eaf70; box-shadow: inset 0 0 0 1px rgba(81,119,59,.12); }
+.toggle-off { justify-content: flex-start; background: #d9ddd5; box-shadow: inset 0 0 0 1px rgba(83,94,76,.1); }
 .garden-orange-button { width: 100%; background: #e98d67; }
 .garden-green-button:hover, .garden-orange-button:hover { filter: brightness(.95); transform: translateY(-1px); }
 .garden-family textarea { min-height: 9rem; width: 100%; resize: vertical; margin-top: 1.1rem; border: 1px solid #e1cdbd; border-radius: 1rem; background: rgba(255,255,255,.86); padding: 1rem; color: #594538; font-size: 1rem; line-height: 1.7; outline: none; }
 .garden-family textarea:focus { border-color: #d88958; }
 .garden-disclaimer { padding: 1.25rem .5rem; color: #9a9f94; font-size: .72rem; line-height: 1.6; text-align: center; }
+.garden-page section:nth-of-type(2) article > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 1rem; }
+.garden-page section:nth-of-type(2) article > div > button { align-self: center; border-left: 1px solid #eee6d8; padding-left: 1rem; }
+.garden-page section:nth-of-type(2) { margin-right: .75rem; margin-left: .75rem; border-radius: 1.35rem; background: rgba(246,250,239,.78); padding: 1.15rem; }
+.garden-page section:nth-of-type(2) > h2 { font-size: 1.15rem; }
+.garden-page section:nth-of-type(2) > p { font-size: .82rem; }
+.garden-page section:nth-of-type(2) article { border: 1px solid #e8eadc; background: #fffdf8; padding: 1rem; }
+.garden-page section:nth-of-type(2) article h3 { font-size: .95rem; }
+.garden-page section:nth-of-type(2) article p { font-size: .82rem; }
 
 @media (min-width: 640px) {
   .garden-card { padding: 1.8rem; }
@@ -111,6 +141,8 @@ body {
 }
 
 @media (max-width: 480px) {
+  .garden-page > div.mx-auto.max-w-4xl { padding-right: .5rem; padding-left: .5rem; }
+  .garden-page > div.mx-auto.max-w-4xl > section:first-of-type { margin-right: .25rem; margin-left: .25rem; }
   .garden-header { min-height: 11.5rem; padding: .75rem .8rem 1rem; }
   .garden-topbar { gap: .5rem; }
   .garden-topbar-right { gap: .25rem; }
@@ -127,4 +159,7 @@ body {
   .garden-points strong { font-size: 1.2rem; }
   .garden-section-heading { align-items: flex-start; flex-direction: column; }
   .garden-flowers { min-width: 0; width: 100%; align-self: stretch; justify-content: center; }
+  .garden-page section:nth-of-type(2) article > div { grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
+  .garden-page section:nth-of-type(2) article > div > button { padding-left: .65rem; }
+  .garden-page section:nth-of-type(2) { margin-right: .25rem; margin-left: .25rem; padding: .85rem; }
 }
