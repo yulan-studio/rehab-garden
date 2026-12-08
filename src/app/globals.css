@@ -70,6 +70,13 @@ body {
 .garden-points span { color: #7b856f; font-size: .72rem; }
 .garden-points strong { color: #d57d4c; font-size: 1.45rem; }
 .garden-card { border-radius: 1.6rem; padding: 1.35rem; box-shadow: 0 10px 30px rgba(102,87,53,.08); }
+.garden-container > section.garden-card { width: 100%; box-sizing: border-box; margin-right: 0; margin-left: 0; }
+.garden-container > section.garden-card.garden-progress,
+.garden-container > section.garden-card.garden-plan,
+.garden-container > section.garden-card.garden-feelings,
+.garden-container > section.garden-card.garden-family,
+.garden-container > section.garden-card.therapist-message-card { width: 100%; box-sizing: border-box; }
+.garden-container > section.garden-plan { align-self: stretch; width: 100% !important; max-width: none; margin-right: 0 !important; margin-left: 0 !important; transform: none; }
 .garden-progress { border-left: 5px solid #a8c77c; background: #e7f0d8; }
 .garden-plan { border-left: 5px solid #f3b1b7; background: rgba(255,255,255,.9); margin-top: 1.25rem; }
 .garden-feelings { border-left: 5px solid #9bb8c5; background: rgba(255,255,255,.9); margin-top: 1.25rem; }
@@ -82,6 +89,7 @@ body {
 .garden-family > textarea { grid-column: 2; grid-row: 1; margin-top: 0; }
 .garden-family > .garden-orange-button { grid-column: 2; grid-row: 2; margin-top: 1rem; }
 .garden-section-heading, .garden-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(132,114,83,.15); }
+.garden-progress .garden-section-heading { border-bottom: 0; }
 .garden-section-heading h2, .garden-card-heading h2 { margin-top: .7rem; color: #35452f; font-size: 1.35rem; font-weight: 800; }
 .garden-section-heading p, .garden-card-heading p { margin-top: .35rem; color: #75806d; font-size: .9rem; line-height: 1.55; }
 .garden-family h2 { color: #614738; }
