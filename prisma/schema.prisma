@@ -47,6 +47,8 @@ model User {
   moodShares   MoodLogShare[]
   points      PointEntry[]
   messages    FamilyMessage[]
+  therapistMessagesSent TherapistMessage[] @relation("TherapistMessageAuthor")
+  therapistMessagesReceived TherapistMessage[] @relation("TherapistMessageRecipient")
   permissions  UserPermission[]
   suggestions ExerciseSuggestion[] @relation("SuggestionAuthor")
   patientSuggestions ExerciseSuggestion[] @relation("SuggestionPatient")
@@ -157,6 +159,17 @@ model FamilyMessage {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+}
+
+model TherapistMessage {
+  id          String   @id @default(cuid())
+  content     String   @db.VarChar(240)
+  createdAt   DateTime @default(now())
+  authorId    String
+  recipientId String
+  author      User     @relation("TherapistMessageAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  recipient   User     @relation("TherapistMessageRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  @@index([authorId, recipientId, createdAt])
 }
 
 model UserPermission {

@@ -150,6 +150,13 @@ body {
 .family-message strong { color: #8a573f; font-size: .85rem; }
 .family-message time { color: #aa8d7c; font-size: .7rem; }
 .family-message p { margin-top: .35rem; color: #5f5149; font-size: .9rem; line-height: 1.6; }
+.therapist-message-card textarea { display: block; width: 100%; min-height: 5rem; margin-top: 1rem; box-sizing: border-box; border: 1px solid #dfe6d6; border-radius: .9rem; background: #fffdfa; padding: .8rem; color: #53634b; }
+.therapist-message-card { margin-top: 1.25rem; border-left: 5px solid #9bbd78; }
+.therapist-message-list { display: grid; gap: .55rem; max-height: 11rem; margin-top: 1rem; overflow-y: auto; padding-right: .25rem; scrollbar-width: thin; }
+.therapist-message-list article { border-radius: .9rem; background: rgba(255,255,255,.72); padding: .7rem .85rem; }
+.therapist-message-list article > strong { color: #597247; font-size: .82rem; }
+.therapist-message-list article > time { float: right; color: #9aa391; font-size: .7rem; }
+.therapist-message-list article > p { margin-top: .3rem; color: #5f5149; font-size: .84rem; line-height: 1.5; }
 .mood-share-list { display: grid; gap: .75rem; padding-top: 1rem; }
 .mood-share-list label { display: flex; align-items: center; gap: .6rem; color: #53634b; font-size: .9rem; }
 .mood-share-list input { height: 1.1rem; width: 1.1rem; accent-color: #8eaf70; }
