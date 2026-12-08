@@ -250,14 +250,31 @@ main.min-h-screen > div.mx-auto.max-w-4xl > p:first-child { margin: 0; color: #5
 .garden-page.garden-subpage > div > .flex.items-center.justify-between .garden-logout,
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between a[href="/"] { flex: 0 0 auto; border: 1px solid #a9c18f; border-radius: 999px; background: #8eaf70; padding: .65rem 1rem; color: white; font-size: .82rem; font-weight: 800; text-decoration: none; }
 main.min-h-screen > div.mx-auto.max-w-4xl > p:first-child { display: none; }
+main.min-h-screen.bg-\[\#fff9f0\] { background: linear-gradient(180deg, #eef7e5 0%, #f3f8eb 34%, #fff8ee 62%, #f4f7e9 100%) !important; }
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1 { font-size: 0; }
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between { margin-top: 0 !important; }
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between { position: relative; }
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between > a[href="/"] { position: absolute; top: 0; right: 0; display: inline-flex; border: 1px solid #b7c79d; border-radius: 999px; background: rgba(255,255,255,.75); padding: .45rem .85rem; color: #597247; font-size: .78rem; font-weight: 700; text-decoration: none; }
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between > a[href="/"]:hover { background: #eef6e6; }
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1::after { content: "家庭邀请"; font-size: 1.875rem; }
+main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1::after { font-weight: 700; line-height: 1.2; }
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-7.grid > section > p:first-child { display: none; }
 main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between + p { margin-top: .5rem; }
+main[class*="bg-[#fff9f0]"] { background: linear-gradient(180deg, #eef7e5 0%, #f3f8eb 34%, #fff8ee 62%, #f4f7e9 100%) !important; }
+main[class*="bg-[#fff9f0]"] { padding-top: 1.5rem !important; }
+main[class*="bg-[#fff9f0]"] { padding-right: 1rem !important; padding-left: 1rem !important; }
+@media (min-width: 640px) {
+  main[class*="bg-[#fff9f0]"] { padding-right: 2rem !important; padding-left: 2rem !important; }
+}
+main[class*="bg-[#fff9f0]"] > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1 { display: block !important; margin-top: .5rem !important; color: #34402d !important; font-size: 0 !important; font-weight: 700 !important; line-height: 1.2 !important; }
+main[class*="bg-[#fff9f0]"] > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1::after { display: inline; font-size: 1.875rem !important; font-weight: 700 !important; line-height: 1.2 !important; }
+main[class*="bg-[#fff9f0]"] > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between > a[href="/"] { top: 0 !important; }
+main[class*="bg-[#fff9f0]"] > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between h1 { transform: translateY(.35rem); }
+main[class*="bg-[#fff9f0]"] > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+main[class*="bg-[#fff9f0]"] > div.mx-auto.max-w-4xl > div:first-of-type { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+main[class*="bg-[#fff9f0]"] > div.mx-auto.max-w-4xl { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+main[class*="bg-[#fff9f0]"] > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between { min-height: 5rem !important; padding-top: .5rem !important; padding-bottom: .5rem !important; }
+main[class*="bg-[#fff9f0]"] > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-between > a[href="/"] { right: -.4rem !important; }
 .garden-page section:nth-of-type(2) article > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 1rem; }
 .garden-page section:nth-of-type(2) article > div > button { align-self: center; border-left: 1px solid #eee6d8; padding-left: 1rem; }
 .garden-page section:nth-of-type(2) { margin-right: .75rem; margin-left: .75rem; border-radius: 1.35rem; background: rgba(246,250,239,.78); padding: 1.15rem; }
