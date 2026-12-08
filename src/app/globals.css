@@ -168,6 +168,16 @@ main.min-h-screen > div.mx-auto.max-w-4xl > .mt-3.flex.items-center.justify-betw
 .garden-green-button:hover, .garden-orange-button:hover { filter: brightness(.95); transform: translateY(-1px); }
 .garden-family textarea { min-height: 9rem; width: 100%; resize: vertical; margin-top: 1.1rem; border: 1px solid #e1cdbd; border-radius: 1rem; background: rgba(255,255,255,.86); padding: 1rem; color: #594538; font-size: 1rem; line-height: 1.7; outline: none; }
 .garden-family textarea:focus { border-color: #d88958; }
+.voice-input-button { display: inline-flex; align-items: center; gap: .35rem; margin-top: .55rem; border: 0; background: transparent; padding: .2rem 0; color: #6f8d5d; font-size: .78rem; font-weight: 700; cursor: pointer; }
+.voice-input-button:hover { color: #4f7044; }
+main.garden-page section.garden-card label > div > button[aria-label^="语音输入"] { display: inline-flex; width: auto; min-height: 2rem; align-items: center; justify-content: center; gap: .12rem; margin: 0; border: 0; border-radius: 0; background: transparent; padding: .2rem 0; color: #6f8d5d; font-size: .78rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
+main.garden-page section.garden-card label > div > button[aria-label^="语音输入"] { font-size: 0; }
+main.garden-page section.garden-card label > div > button[aria-label^="语音输入"]::before { content: "🎙️"; font-size: .95rem; }
+main.garden-page section.garden-card label > div > button[aria-label^="语音输入"]::after { content: " 使用麦克风输入"; font-size: .78rem; }
+main.garden-page section.garden-card label > div > button[aria-label^="语音输入"]:hover { background: transparent; color: #4f7044; }
+main.garden-page section.garden-card label > div:has(> button[aria-label^="语音输入"]) { flex-direction: column; align-items: flex-start; gap: .35rem; }
+main.garden-page section.garden-card label > div:has(> button[aria-label^="语音输入"]) > input,
+main.garden-page section.garden-card label > div:has(> button[aria-label^="语音输入"]) > textarea { width: 100%; flex: none; }
 .garden-invite-action { display: inline-flex; width: 10rem; max-width: 100%; min-height: 2rem; box-sizing: border-box; align-items: center; justify-content: center; border: 1px solid #b7c79d; border-radius: 999px; background: rgba(255,255,255,.75); padding: .45rem .85rem; color: #597247; font-family: Arial, "Microsoft YaHei", sans-serif; font-size: .78rem; font-weight: 700; line-height: 1.2; box-shadow: none; transition: background .2s, transform .2s; }
 .garden-invite-action:hover { background: #eef6e6; transform: translateY(-1px); }
 main.min-h-screen.bg-\[\#fff9f0\] > div.mx-auto.max-w-4xl > .mt-7 > section h2 { font-size: 1rem !important; line-height: 1.35; }

@@ -9,6 +9,8 @@ import ProgressFlowers from "@/components/progress-flowers";
 
 type Task = { id: string; title: string; detail: string; icon: string | null; points: number; completed: boolean };
 type AuthUser = { id: string; name: string; displayName?: string | null; role: string; permissions: string[] };
+type SpeechRecognitionLike = { lang: string; interimResults: boolean; onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onerror: (() => void) | null; start: () => void };
+type SpeechWindow = Window & { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike };
 
 const encouragements = ["你今天为自己努力了一点点，已经很棒了。", "慢慢来，完成一小步也是进步。", "你的坚持，正在让花园一点点开放。"];
 
@@ -90,6 +92,8 @@ export default function Home() {
 
   async function logout() { await fetch("/api/auth/logout", { method: "POST" }); router.push("/login"); }
 
+  function startVoiceInput() { const Speech = (window as SpeechWindow).SpeechRecognition ?? (window as SpeechWindow).webkitSpeechRecognition; if (!Speech) { setError("当前 iPhone 浏览器不支持网页麦克风输入，请点击输入框后使用系统键盘上的麦克风"); return; } try { const recognition = new Speech(); recognition.lang = "zh-CN"; recognition.interimResults = false; recognition.onresult = (event) => setMessageText(Array.from(event.results).map((result) => result[0]?.transcript ?? "").join("")); recognition.onerror = () => setError("语音输入没有成功，请点击输入框后使用系统键盘上的麦克风"); recognition.start(); } catch { setError("语音输入无法启动，请点击输入框后使用系统键盘上的麦克风"); } }
+
   if (!mounted || !currentUser) return <main className="garden-page home-page flex min-h-screen items-center justify-center"><p className="text-[#6f7d63]">正在确认登录身份…</p></main>;
 
   const planHint = currentUser.role === "PATIENT" ? "给自己一点温柔的练习。" : currentUser.role === "CLINICIAN" ? "用专业的陪伴，帮助妈妈一步一步恢复力量。" : "陪妈妈完成今天的小练习，把每一步都变成温柔的鼓励。";
@@ -106,7 +110,7 @@ export default function Home() {
 
     {canRecordFeelings && <section className="garden-card garden-feelings"><div className="garden-card-heading"><div><span className="garden-kicker kicker-blue">身体感受</span><h2>记录今天的身体状态</h2><p>记录下来，方便自己和家人了解变化。</p></div></div><div className="feelings-grid"><label>疼痛程度：{pain}<input className="pain-slider" type="range" min="0" max="10" value={pain} onChange={(event) => setPain(Number(event.target.value))} /></label><label>疲劳程度<select value={fatigue} onChange={(event) => setFatigue(event.target.value)}><option>轻微</option><option>中等</option><option>很累</option></select></label><label>今天的心情<select value={mood} onChange={(event) => setMood(event.target.value)}><option>不错</option><option>一般</option><option>需要陪伴</option></select></label></div><button onClick={saveMood} className="garden-green-button">{moodSaved ? "已记录今天的感受 ✓" : "保存今天的感受"}</button></section>}
 
-    {canSendEncouragement && <section className="garden-card garden-family"><div className="garden-card-heading"><div><span className="garden-kicker kicker-orange">家人鼓励</span><h2>给妈妈留一句话</h2><p>写一句温柔的话，为今天加一点力量。</p></div></div><textarea aria-label="鼓励留言" value={messageText} onChange={(event) => setMessageText(event.target.value)} maxLength={240} placeholder="写下想对妈妈说的话……" /><button onClick={saveMessage} className="garden-orange-button">{messageSaved ? "已送达 ✓" : "送出鼓励"}</button></section>}
+    {canSendEncouragement && <section className="garden-card garden-family"><div className="garden-card-heading"><div><span className="garden-kicker kicker-orange">家人鼓励</span><h2>给妈妈留一句话</h2><p>写一句温柔的话，为今天加一点力量。</p></div></div><textarea aria-label="鼓励留言" value={messageText} onChange={(event) => setMessageText(event.target.value)} maxLength={240} placeholder="写下想对妈妈说的话……" /><button type="button" onClick={startVoiceInput} className="voice-input-button" aria-label="使用麦克风输入">🎙️ 使用麦克风输入</button><button onClick={saveMessage} className="garden-orange-button">{messageSaved ? "已送达 ✓" : "送出鼓励"}</button></section>}
 
     <MoodSharing isPatient={currentUser.role === "PATIENT"} canView={hasPermission("VIEW_FEELINGS")} />
     {(currentUser.id === "family-daughter" || currentUser.id === "clinician-main") && <TherapistMessages userId={currentUser.id} />}
